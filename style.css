@@ -5,7 +5,7 @@
     Author: Iowa AEAs
     Author URI: https://example.com/
     Template: twentytwentyfive
-    Version: 1.5.102
+    Version: 1.5.103
     License: GNU General Public License v2 or later
     License URI: http://www.gnu.org/licenses/gpl-2.0.html
     Text Domain: iowa-aea-theme
@@ -34,21 +34,22 @@ body {
 .has-bottom-dots {
   position: relative;
   z-index: 20;
-  & > * {
+
+  &>* {
     position: relative;
     z-index: 1;
   }
+
   isolation: isolate;
+
   &:after {
     content: "";
     background:
-      linear-gradient(
-        to top,
+      linear-gradient(to top,
         rgba(255, 255, 255, 0) 0%,
         rgba(255, 255, 255, 0) 10%,
         rgba(255, 255, 255, 0.8) 40%,
-        rgba(255, 255, 255, 1) 100%
-      ),
+        rgba(255, 255, 255, 1) 100%),
       var(--wp--custom--dot-pattern-url);
     background-repeat: repeat;
     background-size: contain;
@@ -63,6 +64,7 @@ body {
 
   &.shift-dots-down {
     z-index: -1;
+
     &::after {
       bottom: -1rem;
       z-index: -1;
@@ -72,21 +74,22 @@ body {
 
 .has-top-dots {
   position: relative;
-  & > * {
+
+  &>* {
     position: relative;
     z-index: 1;
   }
+
   isolation: isolate;
+
   &:after {
     content: "";
     background:
-      linear-gradient(
-        to bottom,
+      linear-gradient(to bottom,
         rgba(255, 255, 255, 0) 0%,
         rgba(255, 255, 255, 0) 10%,
         rgba(255, 255, 255, 0.8) 40%,
-        rgba(255, 255, 255, 1) 100%
-      ),
+        rgba(255, 255, 255, 1) 100%),
       var(--wp--custom--dot-pattern-url);
     background-repeat: repeat;
     background-size: contain;
@@ -157,29 +160,25 @@ body {
   background-color: #ffffff !important;
 }
 
-.wp-block-button.is-style-alt-one-button:is(:hover, .active, :active)
-  .wp-block-button__link {
+.wp-block-button.is-style-alt-one-button:is(:hover, .active, :active) .wp-block-button__link {
   color: var(--wp--preset--color--text-color) !important;
   background-color: #ffffff !important;
   border-color: var(--wp--preset--color--alt-one) !important;
 }
 
-.wp-block-button.is-style-alt-two-button:is(:hover, .active, :active)
-  .wp-block-button__link {
+.wp-block-button.is-style-alt-two-button:is(:hover, .active, :active) .wp-block-button__link {
   color: var(--wp--preset--color--text-color) !important;
   background-color: #ffffff !important;
   border-color: var(--wp--preset--color--alt-one) !important;
 }
 
-.wp-block-button.is-style-alt-three-button:is(:hover, .active, :active)
-  .wp-block-button__link {
+.wp-block-button.is-style-alt-three-button:is(:hover, .active, :active) .wp-block-button__link {
   color: var(--wp--preset--color--text-color) !important;
   background-color: #ffffff !important;
   border-color: var(--wp--preset--color--alt-two) !important;
 }
 
-.wp-block-button.is-style-alt-four-button
-  .wp-block-button__link:is(:hover, .active, :active) {
+.wp-block-button.is-style-alt-four-button .wp-block-button__link:is(:hover, .active, :active) {
   color: var(--wp--preset--color--text-color) !important;
   background-color: #ffffff !important;
   border-color: var(--wp--preset--color--alt-three) !important;
@@ -188,14 +187,12 @@ body {
 .color-bar {
   position: relative;
   z-index: 1;
-  background: linear-gradient(
-    to right,
-    var(--wp--preset--color--primary) 20%,
-    var(--wp--preset--color--secondary) 20% 40%,
-    var(--wp--preset--color--alt-one) 40% 60%,
-    var(--wp--preset--color--alt-three) 60% 80%,
-    var(--wp--preset--color--alt-two) 80% 100%
-  );
+  background: linear-gradient(to right,
+      var(--wp--preset--color--primary) 20%,
+      var(--wp--preset--color--secondary) 20% 40%,
+      var(--wp--preset--color--alt-one) 40% 60%,
+      var(--wp--preset--color--alt-three) 60% 80%,
+      var(--wp--preset--color--alt-two) 80% 100%);
   height: 20px;
 
   &.solid {
@@ -216,6 +213,7 @@ body {
 .wp-block-quote {
   position: relative;
   padding-inline: 6rem;
+
   cite {
     color: var(--wp--preset--color--primary);
     font-size: inherit;
@@ -225,11 +223,9 @@ body {
   &:before {
     content: "";
     background-color: var(--wp--preset--color--primary, red);
-    mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>')
-      no-repeat;
+    mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>') no-repeat;
     mask-size: contain;
-    -webkit-mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>')
-      no-repeat;
+    -webkit-mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>') no-repeat;
     -webkit-mask-size: contain;
     display: block;
     height: 58px;
@@ -243,11 +239,9 @@ body {
   &:after {
     content: "";
     background-color: var(--wp--preset--color--primary, red);
-    mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1682)"><path d="M49.7098 54.5034C48.5411 52.5519 53.9118 49.6153 55.3259 47.7927C56.2161 46.6396 58.207 43.3176 58.1699 42.0042C58.1163 40.3365 55.418 40.0079 54.2381 39.1963C28.6524 21.6331 61.8018 -11.5533 79.0576 10.4182C88.806 22.8342 81.3475 40.1733 69.8413 48.5744C67.0004 50.6451 51.9743 58.2659 49.7212 54.504L49.7098 54.5034Z" fill="black"/><path d="M6.33743 52.3382C5.12667 50.3161 11.1754 47.0484 12.5861 45.066C17.7516 37.7854 12.5776 38.8386 8.07168 34.9642C-10.1171 19.3441 13.8308 -9.79682 32.7494 5.14122C46.7411 16.1838 38.9462 37.2925 26.4461 46.408C23.6053 48.4787 8.57918 56.0996 6.32606 52.3376L6.33743 52.3382Z" fill="black"/></g><defs><clipPath id="clip0_493_1682"><rect width="82" height="53" fill="white" transform="translate(2.64267) rotate(2.85805)"/></clipPath></defs></svg>')
-      no-repeat;
+    mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1682)"><path d="M49.7098 54.5034C48.5411 52.5519 53.9118 49.6153 55.3259 47.7927C56.2161 46.6396 58.207 43.3176 58.1699 42.0042C58.1163 40.3365 55.418 40.0079 54.2381 39.1963C28.6524 21.6331 61.8018 -11.5533 79.0576 10.4182C88.806 22.8342 81.3475 40.1733 69.8413 48.5744C67.0004 50.6451 51.9743 58.2659 49.7212 54.504L49.7098 54.5034Z" fill="black"/><path d="M6.33743 52.3382C5.12667 50.3161 11.1754 47.0484 12.5861 45.066C17.7516 37.7854 12.5776 38.8386 8.07168 34.9642C-10.1171 19.3441 13.8308 -9.79682 32.7494 5.14122C46.7411 16.1838 38.9462 37.2925 26.4461 46.408C23.6053 48.4787 8.57918 56.0996 6.32606 52.3376L6.33743 52.3382Z" fill="black"/></g><defs><clipPath id="clip0_493_1682"><rect width="82" height="53" fill="white" transform="translate(2.64267) rotate(2.85805)"/></clipPath></defs></svg>') no-repeat;
     mask-size: contain;
-    -webkit-mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1682)"><path d="M49.7098 54.5034C48.5411 52.5519 53.9118 49.6153 55.3259 47.7927C56.2161 46.6396 58.207 43.3176 58.1699 42.0042C58.1163 40.3365 55.418 40.0079 54.2381 39.1963C28.6524 21.6331 61.8018 -11.5533 79.0576 10.4182C88.806 22.8342 81.3475 40.1733 69.8413 48.5744C67.0004 50.6451 51.9743 58.2659 49.7212 54.504L49.7098 54.5034Z" fill="black"/><path d="M6.33743 52.3382C5.12667 50.3161 11.1754 47.0484 12.5861 45.066C17.7516 37.7854 12.5776 38.8386 8.07168 34.9642C-10.1171 19.3441 13.8308 -9.79682 32.7494 5.14122C46.7411 16.1838 38.9462 37.2925 26.4461 46.408C23.6053 48.4787 8.57918 56.0996 6.32606 52.3376L6.33743 52.3382Z" fill="black"/></g><defs><clipPath id="clip0_493_1682"><rect width="82" height="53" fill="white" transform="translate(2.64267) rotate(2.85805)"/></clipPath></defs></svg>')
-      no-repeat;
+    -webkit-mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1682)"><path d="M49.7098 54.5034C48.5411 52.5519 53.9118 49.6153 55.3259 47.7927C56.2161 46.6396 58.207 43.3176 58.1699 42.0042C58.1163 40.3365 55.418 40.0079 54.2381 39.1963C28.6524 21.6331 61.8018 -11.5533 79.0576 10.4182C88.806 22.8342 81.3475 40.1733 69.8413 48.5744C67.0004 50.6451 51.9743 58.2659 49.7212 54.504L49.7098 54.5034Z" fill="black"/><path d="M6.33743 52.3382C5.12667 50.3161 11.1754 47.0484 12.5861 45.066C17.7516 37.7854 12.5776 38.8386 8.07168 34.9642C-10.1171 19.3441 13.8308 -9.79682 32.7494 5.14122C46.7411 16.1838 38.9462 37.2925 26.4461 46.408C23.6053 48.4787 8.57918 56.0996 6.32606 52.3376L6.33743 52.3382Z" fill="black"/></g><defs><clipPath id="clip0_493_1682"><rect width="82" height="53" fill="white" transform="translate(2.64267) rotate(2.85805)"/></clipPath></defs></svg>') no-repeat;
     -webkit-mask-size: contain;
     display: block;
     height: 58px;
@@ -266,14 +260,13 @@ body {
     padding-inline: unset;
     padding-left: 2rem;
     margin-left: 2rem;
+
     &:before {
       content: "";
       background-color: var(--wp--preset--color--primary, red);
-      mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>')
-        no-repeat;
+      mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>') no-repeat;
       mask-size: contain;
-      -webkit-mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>')
-        no-repeat;
+      -webkit-mask: url('data:image/svg+xml,<svg width="85" height="58" viewBox="0 0 85 58" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(%23clip0_493_1537)"><path d="M34.8307 2.51931C35.9993 4.47083 30.6287 7.40743 29.2146 9.23001C28.3244 10.3831 26.3335 13.7051 26.3706 15.0185C26.4242 16.6862 29.1225 17.0148 30.3024 17.8264C55.8881 35.3896 22.7387 68.576 5.48294 46.6045C-4.26548 34.1885 3.19296 16.8494 14.6992 8.44832C17.5401 6.37764 32.5662 -1.24324 34.8193 2.51874L34.8307 2.51931Z" fill="black"/><path d="M78.2032 4.68454C79.414 6.70659 73.3652 9.97428 71.9545 11.9567C66.789 19.2373 71.963 18.1841 76.4689 22.0585C94.6577 37.6786 70.7098 66.8195 51.7912 51.8815C37.7995 40.8389 45.5944 19.7302 58.0945 10.6147C60.9354 8.54401 75.9614 0.923126 78.2146 4.68511L78.2032 4.68454Z" fill="black"/></g><defs><clipPath id="clip0_493_1537"><rect width="82" height="53" fill="white" transform="translate(81.8979 57.0227) rotate(-177.142)"/></clipPath></defs></svg>') no-repeat;
       -webkit-mask-size: contain;
       position: absolute;
       top: -3.5rem;
@@ -310,6 +303,7 @@ body {
 }
 
 .wp-block-button__link {
+
   &:focus,
   &:active {
     outline: 2px solid var(--wp--preset--color--primary);
@@ -447,10 +441,9 @@ body {
 
   @media (min-width: 1200px) {
     width: 90%;
-    grid-template-columns: repeat(
-      6,
-      1fr
-    ); /* repeat(auto-fit, minmax(175px, 1fr)); */
+    grid-template-columns: repeat(6,
+        1fr);
+    /* repeat(auto-fit, minmax(175px, 1fr)); */
 
     &.five-column {
       grid-template-columns: repeat(5, 1fr);
@@ -467,6 +460,7 @@ body {
       font-size: inherit;
       grid-template-rows: 1fr 1fr;
     }
+
     /* grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); */
   }
 }
@@ -500,6 +494,7 @@ body {
 
   @media (min-width: 2000px) {
     grid-template-columns: 1fr auto;
+
     .wp-block-iowa-aea-theme-events-list {
       width: 40rem;
     }
@@ -513,6 +508,7 @@ body {
 .wp-block-navigation-item {
   .wp-block-navigation__submenu-container {
     z-index: 100 !important;
+
     @media (min-width: 800px) {
       border: 1px solid var(--wp--preset--color--primary) !important;
       border-top-width: 10px !important;
@@ -554,7 +550,7 @@ body {
     flex-wrap: wrap;
 
     .wp-block-navigation-submenu__toggle[aria-expanded="true"] {
-      & ~ .wp-block-navigation__submenu-container {
+      &~.wp-block-navigation__submenu-container {
         position: relative !important;
         height: auto !important;
         min-width: 200px;
@@ -706,15 +702,12 @@ table {
         font-size: 1.5rem;
       }
 
-      &
-        > *:not(
-          h3,
-          h2,
-          h4,
-          .accordion-holder,
-          .accordion-selection,
-          .wp-block-iowa-aea-theme-accordion
-        ) {
+      &>*:not(h3,
+        h2,
+        h4,
+        .accordion-holder,
+        .accordion-selection,
+        .wp-block-iowa-aea-theme-accordion) {
         height: auto;
         overflow: visible;
         margin: 0;

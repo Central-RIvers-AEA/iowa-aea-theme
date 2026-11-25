@@ -1135,7 +1135,7 @@ class StaffDirectory
           update_post_meta($post_id, 'last_name', $last_name);
           update_post_meta($post_id, 'position', $position);
           update_post_meta($post_id, 'phone', $phone);
-          if(!empty($photo)){
+          if(!empty($photo) && $photo != ''){
             update_post_meta($post_id, 'photo', $photo);
           }
           update_post_meta($post_id, 'location', $location);
@@ -1173,7 +1173,7 @@ class StaffDirectory
             update_post_meta($post_id, 'last_name', $last_name);
             update_post_meta($post_id, 'position', $position);
             update_post_meta($post_id, 'phone', $phone);
-            if(!empty($photo)){
+            if(!empty($photo) && $photo != ''){
               update_post_meta($post_id, 'photo', $photo);
             }
             update_post_meta($post_id, 'location', $location);
@@ -1190,7 +1190,8 @@ class StaffDirectory
               'previous_post_id' => sanitize_text_field($previous_post_id),
               'location' => $location,
               'office_location' => $office_location,
-              'assignments' => [$assignment]
+              'assignments' => [$assignment],
+              'photo' => $photo
             );
 
             if(!empty($photo)){
@@ -1240,7 +1241,7 @@ class StaffDirectory
             update_post_meta($post_id, 'last_name', $last_name);
             update_post_meta($post_id, 'position', $position);
             update_post_meta($post_id, 'phone', $phone);
-            if(!empty($photo)){
+            if(!empty($photo) && $photo != ''){
               update_post_meta($post_id, 'photo', $photo);
             }
             update_post_meta($post_id, 'location', $location);
