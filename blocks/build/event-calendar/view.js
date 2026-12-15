@@ -259,9 +259,9 @@ const {
       let lastOfMonth = new Date(year, parseInt(month) - 1, parseInt(day));
       lastOfMonth.setMonth(lastOfMonth.getMonth() + 1);
       lastOfMonth.setDate(0);
-      let firstDayOfWeek = lastOfMonth.getDay();
+      let firstDayOfWeek = firstOfMonth.getDay();
       let days = [];
-      for (let i = 1; i < firstDayOfWeek - 1; i++) {
+      for (let i = 0; i < firstDayOfWeek; i++) {
         days.push(null);
       }
       for (let i = 1; i <= lastOfMonth.getDate(); i++) {
@@ -329,6 +329,7 @@ const {
         calendarDays.appendChild(row);
       });
       calendar.appendChild(calendarDays);
+      calendarDays.style.display = '';
     },
     nextMonth: () => {
       let currentDate = new Date(state.currentDate);

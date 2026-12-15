@@ -30,6 +30,6 @@ $context = [
               type='button'>Next</button>
     </header>
     <a href='/events' class='event-calendar-view-all' aria-label='View all events on separate page'>View All Events</a>
-    <div class="event-calendar-days" role='grid' aria-labelledby='calendar-month-year'></div>
+    <div class="event-calendar-days" role='grid' aria-labelledby='calendar-month-year' style='display: none'></div>
   </section>
 </div>

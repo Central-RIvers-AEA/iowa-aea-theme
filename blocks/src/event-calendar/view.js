@@ -211,10 +211,10 @@ const { state, actions, callbacks } = store( 'iowa-aea-theme/events-calendar', {
       lastOfMonth.setMonth(lastOfMonth.getMonth() + 1);
       lastOfMonth.setDate(0);
 
-      let firstDayOfWeek = lastOfMonth.getDay();
+      let firstDayOfWeek = firstOfMonth.getDay();
 
       let days = [];
-      for(let i = 1; i < firstDayOfWeek - 1; i++) {
+      for(let i = 0; i < firstDayOfWeek; i++) {
         days.push(null);
       }
 
@@ -290,6 +290,8 @@ const { state, actions, callbacks } = store( 'iowa-aea-theme/events-calendar', {
       })
 
       calendar.appendChild(calendarDays);
+
+      calendarDays.style.display = '';
     },
 
     nextMonth: () => {
