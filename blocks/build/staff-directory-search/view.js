@@ -190,6 +190,7 @@ const {
       let context = (0,_wordpress_interactivity__WEBPACK_IMPORTED_MODULE_0__.getContext)();
       let staffList = document.querySelector('.staff-directory-results ul');
       staffList.innerHTML = '';
+      staffList.style.display = 'none';
       let filteredStaff = context.staff;
       if (context.internal) {
         let dist = document.querySelector('#school-district');
@@ -254,6 +255,9 @@ const {
         let li = document.createElement('li');
         li.innerHTML = `<p>No staff members found matching your criteria. Please try adjusting your search.</p>`;
         staffList.appendChild(li);
+      }
+      if (staffList.children.length > 0) {
+        staffList.style.display = '';
       }
     },
     fillFormOptions: () => {
