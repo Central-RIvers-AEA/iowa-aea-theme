@@ -63,7 +63,10 @@ if(!function_exists('get_top_parent_id')){
 	}
 
 	function render_page_hierarchy($items, $current_post_id, $depth = 0) {
-		if (empty($items)) return;
+		if (empty($items)) {
+			return;
+		}
+
 		$ul_class = $depth === 0 ? 'parent-pages' : 'child-pages';
 		echo '<ul class="' . esc_attr($ul_class) . '">';
 		foreach ($items as $item) {
@@ -123,8 +126,6 @@ if ($is_current_page_in_section) {
 	$page_hierarchy = null;
 }
 
-
-
 ?>
 
 <div <?php echo get_block_wrapper_attributes(); ?>>
@@ -132,5 +133,8 @@ if ($is_current_page_in_section) {
 		<nav class="page-hierarchy" aria-label="Page Navigation">
 			<?php render_page_hierarchy($page_hierarchy, $current_post_id); ?>
 		</nav>
+
+	<?php else: ?>
+		<p class='no-children'>No subpages</p>
 	<?php endif; ?>
 </div>
